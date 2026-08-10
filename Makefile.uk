@@ -47,9 +47,13 @@ endif
 ################################################################################
 # Sources
 ################################################################################
+ifeq ($(CONFIG_LIBCXXABI_RELEASE2118),y)
+LIBCXXABI_VERSION=21.1.8
+else
 LIBCXXABI_VERSION=14.0.6
+endif
 LIBCXXABI_URL=https://github.com/llvm/llvm-project/releases/download/llvmorg-$(LIBCXXABI_VERSION)/libcxxabi-$(LIBCXXABI_VERSION).src.tar.xz
-LIBCXXABI_PATCHDIR=$(LIBCXXABI_BASE)/patches
+LIBCXXABI_PATCHDIR=$(LIBCXXABI_BASE)/patches/$(LIBCXXABI_VERSION)
 $(eval $(call fetch,libcxxabi,$(LIBCXXABI_URL)))
 $(eval $(call patch,libcxxabi,$(LIBCXXABI_PATCHDIR),libcxxabi-$(LIBCXXABI_VERSION).src))
 
@@ -86,6 +90,7 @@ LIBCXXABI_SUPPRESS_FLAGS += -Wno-parentheses
 
 LIBCXXABI_CFLAGS-y   += $(LIBCXXABI_CONFIG_FLAGS)
 LIBCXXABI_CXXFLAGS-y += $(LIBCXXABI_CONFIG_FLAGS)
+LIBCXXABI_CXXFLAGS-$(CONFIG_LIBCXXABI_RELEASE2118) += -std=c++20
 
 LIBCXXABI_CFLAGS-y   += $(LIBCXXABI_SUPPRESS_FLAGS)
 LIBCXXABI_CXXFLAGS-y += $(LIBCXXABI_SUPPRESS_FLAGS)
